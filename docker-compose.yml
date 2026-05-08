@@ -1,0 +1,14 @@
+services:
+  pytlmtester:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
+      - PYNGUIN_DANGER_AWARE=1
+    volumes:
+      - ~/prj/codamosa/replication/test-apps:/test-apps:ro
+      - ./selected_50_modules.csv:/app/selected_50_modules.csv:ro
+      - ./results:/results
+      - ./emissions:/emissions
+    command: ["bash", "/app/run.sh"]
